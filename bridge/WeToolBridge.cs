@@ -853,10 +853,13 @@ internal static class Program
     // QWeBasic private object before operations that call its native API.
     private static bool EnsureLoggedIn()
     {
+        // Do not trust QWeBasic's cached _isLogin: after a bare debug attach it
+        // can be non-zero while WeChat is still sitting on the QR login page.
+        // The contact tree is the reliable proof that the account is live.
+        if (!HasContactData()) return false;
         try { if (_isLogin(_instance) != 0) return true; } catch { }
         AttachCurrentDebug();
         try { if (_isLogin(_instance) != 0) return true; } catch { }
-        if (!HasContactData()) return false;
         try
         {
             var p8 = Marshal.ReadIntPtr(_private, 8);
@@ -1152,9 +1155,12 @@ internal static class Program
                         // thread.  Attach after it has settled, then mirror the
                         // verified contact-tree login state.
                         Thread.Sleep(1400);
-                        AttachCurrentDebug();
-                        EnsureLoggedIn();
                     }
+                    // A reused bridge may have outlived a WeChat restart.  Retry
+                    // the debug attach on every start command; the operation is
+                    // idempotent when the same inner object is already attached.
+                    AttachCurrentDebug();
+                    EnsureLoggedIn();
                     return StatusResponse(request);
                 case "stop":
                     if (_started && _stopWork != null) _stopWork(_instance);
@@ -1716,6 +1722,7 @@ internal static class Program
     {
         bool login = false;
         bool qwbLogin = false;
+        bool debugAttached = false;
         int pid = -1;
         int qwbPid = -1;
         bool hasContacts = false;
@@ -1724,7 +1731,15 @@ internal static class Program
         try { pid = GetWeChatPid(); } catch { }
         if (pid <= 0) { try { pid = _wechatPid(_instance); } catch { } }
         try { hasContacts = HasContactData(); } catch { }
-        login = qwbLogin || hasContacts;
+        try
+        {
+            debugAttached = _debugInner != IntPtr.Zero && Marshal.ReadByte(_debugInner, 0x4C) != 0;
+        }
+        catch { }
+        // QWeBasic's _isLogin can be true merely because the debugger is
+        // attached; the contact tree is the reliable proof that WeChat is
+        // actually logged in.  Do not show a false green "online" state.
+        login = hasContacts;
         if (string.IsNullOrEmpty(_loginWxid) || string.IsNullOrEmpty(_loginNickname))
             RefreshLoginIdentity();
         var data = new Dictionary<string, object>
@@ -1737,6 +1752,8 @@ internal static class Program
             { "pid", pid },
             { "qwb_pid", qwbPid },
             { "qwb_login", qwbLogin },
+            { "debug_attached", debugAttached },
+            { "bridge_pid", Process.GetCurrentProcess().Id },
             { "has_contacts", hasContacts },
             { "detail", login ? "QWeBasic 已连接（通讯录读取）" : "QWeBasic 已加载，微信未登录" }
         };

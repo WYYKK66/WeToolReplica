@@ -353,13 +353,17 @@ class NativeWeChatService(WeChatService):
             return {"connected": False, "mode": "native", "nickname": "", "wxid": "",
                     "wechat_version": "", "pid": -1, "detail": f"桥接状态读取失败：{exc}"}
         self._last_status = data
-        self._connected = bool(data.get("connected"))
+        # New bridges report has_contacts.  The contact tree is the reliable
+        # login proof; qwb_login alone can be true from a bare debug attach.
+        self._connected = bool(data.get("has_contacts", data.get("connected")))
         return {
             "connected": self._connected, "mode": "native",
             "nickname": str(data.get("nickname", "") or ""),
             "wxid": str(data.get("wxid", "") or ""),
             "wechat_version": str(data.get("wechat_version", "") or ""),
             "pid": int(data.get("pid", -1) or -1),
+            "has_contacts": bool(data.get("has_contacts", False)),
+            "debug_attached": bool(data.get("debug_attached", False)),
             "detail": str(data.get("detail", "QWeBasic 已加载")),
         }
 
@@ -396,13 +400,12 @@ class NativeWeChatService(WeChatService):
     def stop(self) -> None:
         self._event_timer.stop()
         if self.bridge is not None:
-            try:
-                self.bridge.stop_work()
-            except BridgeError:
-                pass
-            finally:
-                self.bridge.stop()
-                self.bridge = None
+            # Do not stop_work() or kill the bridge here.  The helper owns the
+            # only DebugActiveProcess session on WeChat; killing it on window
+            # close makes WeChat restart and forces a new QR scan.  Keep the
+            # shared helper alive and let the next app instance reuse its port.
+            self.bridge.detach()
+            self.bridge = None
         self._connected = False
         self.connection_changed.emit(self.status())
 
@@ -428,11 +431,22 @@ class NativeWeChatService(WeChatService):
             current = self.bridge.status()
         except BridgeError:
             return
-        connected = bool(current.get("connected"))
+        connected = bool(current.get("has_contacts", current.get("connected")))
         if connected != self._connected:
             self._connected = connected
             self._last_status = current
             self.connection_changed.emit(self.status())
+            if connected:
+                # The user may have scanned the QR code after the app opened.
+                # Pull the real contact tree once the login becomes visible.
+                try:
+                    self.sync_groups()
+                except Exception:  # noqa: BLE001
+                    pass
+                try:
+                    self.sync_contacts()
+                except Exception:  # noqa: BLE001
+                    pass
         if not connected:
             return
         try:

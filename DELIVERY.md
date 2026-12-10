@@ -28,10 +28,11 @@
 | `app/ui/pages/chat_page.py` | 客服页改为三栏：深色会话列、聊天区、快捷回复/提醒区；会话列可折叠为 58px；搜索实时过滤；无消息缓存时用真实同步的群/联系人填充会话列；标题显示真实群名/昵称 |
 | `app/ui/pages/contacts_page.py` | 通讯录改为群聊/好友/标签三栏工作台；左侧筛选面板改为可滚动，避免小窗口按钮被裁切；群号显示去掉 `@chatroom` 后缀；群成员为空时明确提示而不是伪造 |
 | `app/ui/pages/material_page.py` | 素材库改为列表优先的素材工作台：顶部新建素材/新建分类/刷新，筛选条（搜索、类别、类型、计数），主体素材表格，分页与编辑弹窗 |
-| `app/main.py` | 统一 UI 字体加载，保证 Windows 中文正常显示 |
+| `app/main.py` | 统一 UI 字体加载，保证 Windows 中文正常显示；增加 `%LOCALAPPDATA%\WeToolProReplica\app.lock` 全局单实例锁，任何目录重复启动都会提示“程序已经在运行”，防止产生第二个 bridge |
 | `app/core/database.py` | 保留并补充 seed 数据清理：真实同步后删除演示群/联系人，避免 10 个假群和 48 个假联系人混入真实数据 |
-| `app/core/service.py` | native 启动后自动同步群列表和通讯录；群成员接口无数据时返回明确提示，不伪造成功 |
-| `bridge/WeToolBridge.cs` | 修复“顶部显示在线但发送失败”：启动时用真实微信主窗口 PID 执行 `CWeDebug::Attach`；发送/群操作前用联系人树证明登录并把登录状态同步到 QWeBasic；桥接 RunLoop 增加 `QCoreApplication::processEvents`，让 QWeBasic 的发送队列真正落到微信，仍保留失败关闭 |
+| `app/core/native_bridge.py` | 新增单 bridge 复用与状态文件：复用已有 `WeToolBridge.exe` 端口，按进程 PID/目标目录校验，避免第二份桥进程争抢 `DebugActiveProcess` 导致 `inner4C=0`；关闭窗口只 detach，不杀微信调试会话 |
+| `app/core/service.py` | native 启动后自动同步群列表和通讯录；登录状态改由真实联系人数据 `has_contacts` 判定，首次扫码登录后自动补同步；群成员接口无数据时返回明确提示，不伪造成功 |
+| `bridge/WeToolBridge.cs` | 修复“顶部显示在线但发送失败”：启动时用真实微信主窗口 PID 执行 `CWeDebug::Attach`；发送/群操作前用联系人树证明登录并把登录状态同步到 QWeBasic；桥接 RunLoop 增加 `QCoreApplication::processEvents`，让 QWeBasic 的发送队列真正落到微信，仍保留失败关闭；状态新增 `debug_attached`、`bridge_pid`、`has_contacts` |
 | `tests/test_ui_shell.py` | 新增 5 项 UI 回归：导航、品牌/账号、客服折叠、通讯录搜索、客服搜索 |
 
 ## 四、逐屏界面与操作路径
@@ -108,11 +109,11 @@ python -m compileall -q app tests
 通过
 
 python -m unittest discover -s tests -v
-Ran 22 tests in 1.335s
+Ran 23 tests in 1.964s
 OK (skipped=2)
 ```
 
-- 20 项通过；2 项真实桥集成测试默认跳过（设置 `WETOOL_RUN_NATIVE_TESTS=1` 可跑 native 4 项）。
+- 21 项通过；2 项真实桥集成测试默认跳过（设置 `WETOOL_RUN_NATIVE_TESTS=1` 可跑 native 4 项）；新增“状态以联系人数据为准”回归。
 - UI 回归 5/5 通过：导航、品牌/账号、客服折叠、通讯录搜索、客服搜索。
 
 ### 真实环境冒烟
@@ -129,11 +130,11 @@ db_counts 486 1189
 真实发送链路验证：
 
 ```text
-NativeWeChatService.send_text("raw", "filehelper", "WeTool 复刻版服务链路测试")
-{"ok": true, "message": "已通过真实微信发送到 filehelper"}
+NativeBridge.send_text("filehelper", "WeTool 复刻版发送测试")
+{"ok": true, "message": "已提交文本消息"}
 ```
 
-说明发送前已自动完成真实微信登录态同步，不再出现“顶部在线但发送被未登录拦截”。
+实际微信“文件传输助手”已收到该测试消息。发送前已自动完成真实微信登录态同步，不再出现“顶部在线但发送被未登录拦截”。
 
 截图已生成：
 
@@ -152,9 +153,9 @@ powershell -ExecutionPolicy Bypass -File package.ps1 -SkipBuild
 
 | 产物 | 说明 |
 |---|---|
-| `release\WeToolPro-Replica-win64.zip` | 可直接分发的 Windows x64 运行包（含 `DELIVERY.md` 中文交付说明） |
-| `release\WeToolPro-Replica-src.zip` | 源码包 |
-| `dist\WeToolPro-Replica\WeToolPro-Replica.exe` | 2,406,491 字节 |
+| `release\WeToolPro-Replica-win64.zip` | 可直接分发的 Windows x64 运行包（含 `DELIVERY.md` 中文交付说明，约 49.9 MB） |
+| `release\WeToolPro-Replica-src.zip` | 源码包（约 688 KB） |
+| `dist\WeToolPro-Replica\WeToolPro-Replica.exe` | 2,416,142 字节 |
 | `dist\WeToolPro-Replica\_internal\bridge\WeToolBridge.exe` | 46,592 字节 |
 
 ## 七、已知边界
@@ -174,10 +175,10 @@ powershell -ExecutionPolicy Bypass -File package.ps1 -SkipBuild
 
 ## 九、GitHub 发布与一键更新
 
-项目已加入 `.github/workflows/release.yml`、`updater.ps1`、`更新.cmd` 和 `VERSION`。使用方式：
+项目已发布到公开仓库 `https://github.com/WYYKK66/WeToolReplica`，并加入 `.github/workflows/release.yml`、`updater.ps1`、`更新.cmd` 和 `VERSION`。使用方式：
 
-1. 新建 GitHub 仓库，修改 `updater.ps1` 顶部的 `$Owner`、`$Repo` 为实际账号和仓库名。
-2. 首次推送后，在本地打 tag 并推送，例如 `git tag v3.5.1 && git push origin v3.5.1`；GitHub Actions 会自动构建并上传 `WeToolPro-Replica-win64.zip`、`WeToolPro-Replica-src.zip`。
-3. 客户端双击运行包内的 `更新.cmd`，脚本会读取 GitHub 最新 Release、下载并替换程序文件，保留 `data` 数据库和设置。
+1. 客户端双击运行包内的 `更新.cmd`，脚本会读取 GitHub 最新 Release、下载并替换程序文件，保留 `data` 数据库和设置。
+2. 发布新版本：修改代码后执行 `git tag v3.5.3 && git push origin v3.5.3`；GitHub Actions 会自动构建并上传 `WeToolPro-Replica-win64.zip`、`WeToolPro-Replica-src.zip`。
+3. 本地手动构建：`powershell -ExecutionPolicy Bypass -File build.ps1 -Clean`，再执行 `package.ps1 -SkipBuild`。
 4. 详细命令见 `README.md` 的“GitHub 发布与一键更新”一节。
 

@@ -57,7 +57,7 @@ powershell -ExecutionPolicy Bypass -File .\bridge\build_bridge.ps1
 python -m unittest discover -s tests -v
 ```
 
-预期：22 项测试中 20 项通过、2 项真实桥集成测试默认跳过；`WETOOL_RUN_NATIVE_TESTS=1` 时 native 4 项全部通过。覆盖种子数据、`purge_seed_data` 保留真实行、`upsert_contact` 兼容参数、`upsert_group` 以 wxid 幂等、规则精确/包含/前缀/正则、范围匹配、模板渲染、关键词拆分、每日/间隔调度、消息类型、27 插件加载、UI 导航/搜索/折叠，以及 native 服务未登录 fail-closed 行为。
+预期：23 项测试中 21 项通过、2 项真实桥集成测试默认跳过；`WETOOL_RUN_NATIVE_TESTS=1` 时 native 4 项全部通过。覆盖种子数据、`purge_seed_data` 保留真实行、`upsert_contact` 兼容参数、`upsert_group` 以 wxid 幂等、规则精确/包含/前缀/正则、范围匹配、模板渲染、关键词拆分、每日/间隔调度、消息类型、27 插件加载、UI 导航/搜索/折叠，以及 native 服务未登录 fail-closed 行为。
 
 真实桥集成测试需先构建 `bridge\WeToolBridge.exe`，然后：
 

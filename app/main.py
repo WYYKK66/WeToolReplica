@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import ctypes
 import faulthandler
+import os
 import sys
 import traceback
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QLockFile, Qt
 from PySide6.QtGui import QFont, QFontDatabase, QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox
 
@@ -68,6 +69,15 @@ def _install_ui_font(app: QApplication) -> None:
     app.setFont(QFont("Microsoft YaHei UI", 9))
 
 
+def _instance_lock_path() -> Path:
+    """One lock for every copy, regardless of which folder it runs from."""
+    local_appdata = os.environ.get("LOCALAPPDATA", "").strip()
+    base = Path(local_appdata) if local_appdata else Path.home() / "AppData" / "Local"
+    folder = base / "WeToolProReplica"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / "app.lock"
+
+
 def main() -> int:
     crash_stream = _install_crash_log()
     if sys.platform == "win32":
@@ -85,6 +95,16 @@ def main() -> int:
     icon_path = bundle_root() / "assets" / "logo.png"
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
+
+    # One process owns one bridge.  A second copy used to spawn a second
+    # WeToolBridge.exe; only one Windows debugger can attach to WeChat, and the
+    # loser silently sat at inner4C=0 with a false "connected" status.
+    instance_lock = QLockFile(str(_instance_lock_path()))
+    instance_lock.setStaleLockTime(30_000)
+    if not instance_lock.tryLock(200):
+        QMessageBox.warning(None, "WeTool Pro 复刻版", "程序已经在运行，请关闭已打开的窗口后再试。")
+        return 0
+    app._instance_lock = instance_lock  # type: ignore[attr-defined]
 
     settings_probe = Settings(data_dir() / "settings.json")
     mode = str(settings_probe.get("wechat", {}).get("service_mode", "native"))

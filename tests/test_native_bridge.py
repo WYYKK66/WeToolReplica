@@ -81,6 +81,21 @@ class NativeBridgeTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertIn("未登录", result["message"])
 
+    def test_status_requires_contacts_instead_of_cached_login(self) -> None:
+        class FakeBridge:
+            def status(self):
+                return {
+                    "connected": True, "has_contacts": False, "qwb_login": True,
+                    "nickname": "tqc0097", "wxid": "wxid_test", "pid": 1234,
+                    "wechat_version": "2.8.0.121", "detail": "QWeBasic 已加载，微信未登录",
+                }
+
+        service = NativeWeChatService(self.db, self.settings)
+        service.bridge = FakeBridge()  # type: ignore[assignment]
+        status = service.status()
+        self.assertFalse(status["connected"])
+        self.assertFalse(status["has_contacts"])
+
     def test_group_operations_fail_closed_without_login(self) -> None:
         service = NativeWeChatService(self.db, self.settings)
         group = self.db.groups()[0]

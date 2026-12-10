@@ -60,30 +60,25 @@ powershell -ExecutionPolicy Bypass -File .\package.ps1 -SkipBuild
 
 GitHub Releases + 自更新脚本是这套分发方式里最省事的组合：以后不需要每次手动解压覆盖，客户端双击 `更新.cmd` 就会检查最新 Release、下载并替换程序，同时保留本地 `data` 数据库。
 
-1. 在 GitHub 建一个仓库，例如 `WeToolReplica`。
-2. 打开 `updater.ps1`，把顶部两行改成你的账号和仓库名：
+当前发布仓库：`https://github.com/WYYKK66/WeToolReplica`（公开）。
 
-```powershell
-$Owner = "你的GitHub用户名"
-$Repo  = "WeToolReplica"
-```
-
-3. 把项目推送到 GitHub：
+1. 当前项目已经配置好远程仓库和 `updater.ps1` 的仓库地址；新机器只需要克隆或解压源码包。
+2. 首次推送（已完成，可跳过）：
 
 ```powershell
 git init
 git add .
-git commit -m "WeToolPro Replica 3.5.0"
+git commit -m "WeToolPro Replica 3.5.3"
 git branch -M main
-git remote add origin https://github.com/你的用户名/WeToolReplica.git
+git remote add origin https://github.com/WYYKK66/WeToolReplica.git
 git push -u origin main
 ```
 
-4. 发布新版本只需打 tag 并推送：
+3. 发布新版本只需打 tag 并推送：
 
 ```powershell
-git tag v3.5.1
-git push origin v3.5.1
+git tag v3.5.3
+git push origin v3.5.3
 ```
 
 `.github/workflows/release.yml` 会在 GitHub Actions 的 Windows runner 上编译桥接、打包 PyInstaller、上传 `WeToolPro-Replica-win64.zip` 和 `WeToolPro-Replica-src.zip` 到 Release。
@@ -125,7 +120,7 @@ WeToolReplica/
   assets/                    # logo、app.ico
   data/                      # 运行时生成（db/settings）
   docs/                      # 分析方案、功能矩阵、架构、构建、差异、证据
-  tests/                     # 22 项单元测试（默认跳过 2 项真实桥测试）
+  tests/                     # 23 项单元测试（默认跳过 2 项真实桥测试）
 ```
 
 ## 文档
@@ -145,7 +140,7 @@ WeToolReplica/
 python -m unittest discover -s tests -v
 ```
 
-预期 22 项测试中 20 项通过、2 项真实桥集成测试默认跳过；设置 `WETOOL_RUN_NATIVE_TESTS=1` 后，native 4 项全部通过。
+预期 23 项测试中 21 项通过、2 项真实桥集成测试默认跳过；设置 `WETOOL_RUN_NATIVE_TESTS=1` 后，native 4 项全部通过。
 
 ## 已知边界
 
