@@ -1,0 +1,36 @@
+{
+  "id": "WPRoomRepeatedMember",
+  "name": "群成员去重",
+  "version": "1.1.35",
+  "group": "群",
+  "description": "识别多群重复成员，按时间间隔批量移出，支持白名单。",
+  "tags": "群,群成员去重",
+  "keywords": "群成员去重",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "member_joined"
+  ],
+  "actions": [
+    "移出群聊"
+  ],
+  "settings_schema": [
+    {
+      "key": "duplicate_threshold",
+      "label": "重复群数阈值",
+      "type": "int",
+      "default": 2
+    },
+    {
+      "key": "interval_hours",
+      "label": "检测间隔（小时）",
+      "type": "int",
+      "default": 24
+    }
+  ],
+  "icon": "icons/WPRoomRepeatedMember.png",
+  "icon_light": "icons_light/WPRoomRepeatedMember.png",
+  "source": "WePlugins/WPRoomRepeatedMember",
+  "order": 23
+}

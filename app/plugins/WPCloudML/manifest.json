@@ -1,0 +1,19 @@
+{
+  "id": "WPCloudML",
+  "name": "素材库",
+  "version": "1.0.25",
+  "group": "消息",
+  "description": "分类管理文字、图片、视频素材，供机器人关键词回复与群发引用。",
+  "tags": "消息,素材库",
+  "keywords": "素材库",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "material",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [],
+  "icon": "icons/WPCloudML.png",
+  "icon_light": "icons_light/WPCloudML.png",
+  "source": "WePlugins/WPCloudML",
+  "order": 8
+}

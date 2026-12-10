@@ -1,0 +1,38 @@
+{
+  "id": "WPPageAddFriend",
+  "name": "加群好友",
+  "version": "2.0.46",
+  "group": "好友",
+  "description": "导入微信号、多群筛选、去重后批量发送好友请求。",
+  "tags": "好友,加群好友",
+  "keywords": "加群好友",
+  "basic": false,
+  "feature_num": null,
+  "ui": "task",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "daily_limit",
+      "label": "每日上限",
+      "type": "int",
+      "default": 50
+    },
+    {
+      "key": "interval",
+      "label": "间隔（秒）",
+      "type": "int",
+      "default": 30
+    },
+    {
+      "key": "skip_existing",
+      "label": "跳过已是好友",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "icon": "icons/WPPageAddFriend.png",
+  "icon_light": "icons_light/WPPageAddFriend.png",
+  "source": "WePlugins/WPPageAddFriend",
+  "order": 9
+}

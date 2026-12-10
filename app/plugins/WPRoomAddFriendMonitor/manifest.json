@@ -1,0 +1,37 @@
+{
+  "id": "WPRoomAddFriendMonitor",
+  "name": "踢私加好友",
+  "version": "1.1.33",
+  "group": "群",
+  "description": "监测群成员私加好友并警告或踢出，保护群主客户资源。",
+  "tags": "群,踢私加好友",
+  "keywords": "踢私加好友",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "group_message"
+  ],
+  "actions": [
+    "警告并移出",
+    "移出群聊"
+  ],
+  "settings_schema": [
+    {
+      "key": "monitor_keyword",
+      "label": "监测关键词",
+      "type": "str",
+      "default": "加我,私聊,微信"
+    },
+    {
+      "key": "protect_admin",
+      "label": "保护管理员",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "icon": "icons/WPRoomAddFriendMonitor.png",
+  "icon_light": "icons_light/WPRoomAddFriendMonitor.png",
+  "source": "WePlugins/WPRoomAddFriendMonitor",
+  "order": 22
+}

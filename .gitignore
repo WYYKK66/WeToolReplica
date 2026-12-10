@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+release/
+data/
+_analysis/
+# keep updater/build files; exclude only local runtime data
+*.log

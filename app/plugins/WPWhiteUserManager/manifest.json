@@ -1,0 +1,19 @@
+{
+  "id": "WPWhiteUserManager",
+  "name": "白名单",
+  "version": "1.1.33",
+  "group": "通用功能",
+  "description": "白名单用户不受踢人、去重、营销等自动化规则影响。",
+  "tags": "通用功能,白名单",
+  "keywords": "白名单",
+  "basic": true,
+  "feature_num": null,
+  "ui": "list",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [],
+  "icon": "icons/WPWhiteUserManager.png",
+  "icon_light": "icons_light/WPWhiteUserManager.png",
+  "source": "WePlugins/WPWhiteUserManager",
+  "order": 1
+}

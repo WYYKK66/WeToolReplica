@@ -1,0 +1,30 @@
+{
+  "id": "WPRoomAcceptInvite",
+  "name": "接受群邀请",
+  "version": "1.1.33",
+  "group": "群",
+  "description": "按邀请文本正则自动接受群邀请。",
+  "tags": "群,接受群邀请",
+  "keywords": "接受群邀请",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "group_invite"
+  ],
+  "actions": [
+    "接受邀请"
+  ],
+  "settings_schema": [
+    {
+      "key": "invite_pattern",
+      "label": "邀请文本正则",
+      "type": "str",
+      "default": ".*"
+    }
+  ],
+  "icon": "icons/WPRoomAcceptInvite.png",
+  "icon_light": "icons_light/WPRoomAcceptInvite.png",
+  "source": "WePlugins/WPRoomAcceptInvite",
+  "order": 17
+}

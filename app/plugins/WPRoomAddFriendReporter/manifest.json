@@ -1,0 +1,37 @@
+{
+  "id": "WPRoomAddFriendReporter",
+  "name": "监控加好友",
+  "version": "1.1.33",
+  "group": "群",
+  "description": "钓鱼号监测群内加好友行为并上报，支持关键词与名片消息。",
+  "tags": "群,监控加好友",
+  "keywords": "监控加好友",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "group_message"
+  ],
+  "actions": [
+    "记录日志",
+    "移出群聊"
+  ],
+  "settings_schema": [
+    {
+      "key": "report_target",
+      "label": "上报对象",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "monitor_keyword",
+      "label": "监测关键词",
+      "type": "str",
+      "default": "加我,私聊"
+    }
+  ],
+  "icon": "icons/WPRoomAddFriendReporter.png",
+  "icon_light": "icons_light/WPRoomAddFriendReporter.png",
+  "source": "WePlugins/WPRoomAddFriendReporter",
+  "order": 21
+}

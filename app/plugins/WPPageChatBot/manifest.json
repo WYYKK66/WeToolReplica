@@ -1,0 +1,72 @@
+{
+  "id": "WPPageChatBot",
+  "name": "机器人",
+  "version": "2.1.55",
+  "group": "消息",
+  "description": "关键词回复、图片机器人、默认回复，接入小竹子、图灵等机器人平台。",
+  "tags": "消息,机器人",
+  "keywords": "机器人",
+  "basic": false,
+  "feature_num": null,
+  "ui": "bot",
+  "automation": [
+    "group_message",
+    "private_message",
+    "friend_added"
+  ],
+  "actions": [
+    "回复消息"
+  ],
+  "settings_schema": [
+    {
+      "key": "platform",
+      "label": "机器人平台",
+      "type": "choice",
+      "default": "小竹子",
+      "options": [
+        "小竹子",
+        "竹间",
+        "云问",
+        "环信",
+        "奇智",
+        "图灵",
+        "吾来",
+        "追一"
+      ]
+    },
+    {
+      "key": "api_key",
+      "label": "API Key",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "secret",
+      "label": "Secret",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "default_reply",
+      "label": "默认回复",
+      "type": "text",
+      "default": "您好，稍后人工为您回复。"
+    },
+    {
+      "key": "active_hours",
+      "label": "生效时段",
+      "type": "str",
+      "default": "09:00-21:00"
+    },
+    {
+      "key": "reply_new_friend",
+      "label": "新好友自动回复",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "icon": "icons/WPPageChatBot.png",
+  "icon_light": "icons_light/WPPageChatBot.png",
+  "source": "WePlugins/WPPageChatBot",
+  "order": 6
+}

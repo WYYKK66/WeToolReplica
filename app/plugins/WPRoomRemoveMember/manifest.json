@@ -1,0 +1,44 @@
+{
+  "id": "WPRoomRemoveMember",
+  "name": "自动踢人",
+  "version": "2.2.33",
+  "group": "群",
+  "description": "连续发消息/链接/小程序/名片/视频/文件或命中关键词时警告并移出群聊。",
+  "tags": "群,自动踢人",
+  "keywords": "自动踢人",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "group_message"
+  ],
+  "actions": [
+    "警告并移出",
+    "发送警告",
+    "移出群聊"
+  ],
+  "settings_schema": [
+    {
+      "key": "warning_count",
+      "label": "警告次数",
+      "type": "int",
+      "default": 1
+    },
+    {
+      "key": "protect_admin",
+      "label": "保护管理员",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "link_whitelist",
+      "label": "网址白名单",
+      "type": "str",
+      "default": "weixin.qq.com,qq.com"
+    }
+  ],
+  "icon": "icons/WPRoomRemoveMember.png",
+  "icon_light": "icons_light/WPRoomRemoveMember.png",
+  "source": "WePlugins/WPRoomRemoveMember",
+  "order": 13
+}

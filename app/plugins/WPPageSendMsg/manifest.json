@@ -1,0 +1,40 @@
+{
+  "id": "WPPageSendMsg",
+  "name": "群发",
+  "version": "2.0.51",
+  "group": "消息",
+  "description": "即时/定时群发，单次、每天、每周、每月任务，按标签选人，支持群公告与消息组。",
+  "tags": "消息,群发",
+  "keywords": "群发",
+  "basic": false,
+  "feature_num": null,
+  "ui": "task",
+  "automation": [
+    "group_message"
+  ],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "send_interval",
+      "label": "发送间隔（秒）",
+      "type": "int",
+      "default": 5
+    },
+    {
+      "key": "max_per_day",
+      "label": "每日上限",
+      "type": "int",
+      "default": 500
+    },
+    {
+      "key": "expire_hours",
+      "label": "任务过期（小时）",
+      "type": "int",
+      "default": 24
+    }
+  ],
+  "icon": "icons/WPPageSendMsg.png",
+  "icon_light": "icons_light/WPPageSendMsg.png",
+  "source": "WePlugins/WPPageSendMsg",
+  "order": 5
+}

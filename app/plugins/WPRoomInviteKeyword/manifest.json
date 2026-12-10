@@ -1,0 +1,36 @@
+{
+  "id": "WPRoomInviteKeyword",
+  "name": "关键词拉群",
+  "version": "1.2.33",
+  "group": "群",
+  "description": "命中关键词自动邀请进指定群，可设置每日人数上限。",
+  "tags": "群,关键词拉群",
+  "keywords": "关键词拉群",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "group_message"
+  ],
+  "actions": [
+    "邀请入群"
+  ],
+  "settings_schema": [
+    {
+      "key": "target_group",
+      "label": "目标群（名称或ID）",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "daily_limit",
+      "label": "每日上限",
+      "type": "int",
+      "default": 20
+    }
+  ],
+  "icon": "icons/WPRoomInviteKeyword.png",
+  "icon_light": "icons_light/WPRoomInviteKeyword.png",
+  "source": "WePlugins/WPRoomInviteKeyword",
+  "order": 15
+}

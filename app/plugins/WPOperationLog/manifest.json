@@ -1,0 +1,26 @@
+{
+  "id": "WPOperationLog",
+  "name": "操作日志",
+  "version": "1.1.33",
+  "group": "通用功能",
+  "description": "记录加好友、邀请入群等操作，按时间段查询、导出、清空。",
+  "tags": "通用功能,操作日志",
+  "keywords": "操作日志",
+  "basic": true,
+  "feature_num": null,
+  "ui": "stats",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "record_types",
+      "label": "记录类型",
+      "type": "str",
+      "default": "加好友,邀请入群"
+    }
+  ],
+  "icon": "icons/WPOperationLog.png",
+  "icon_light": "icons_light/WPOperationLog.png",
+  "source": "WePlugins/WPOperationLog",
+  "order": 3
+}

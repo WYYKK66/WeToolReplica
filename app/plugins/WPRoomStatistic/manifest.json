@@ -1,0 +1,26 @@
+{
+  "id": "WPRoomStatistic",
+  "name": "数据统计",
+  "version": "2.0.40",
+  "group": "群",
+  "description": "群成员数、进退群、发言、邀请、会话、好友统计，支持时间段筛选与导出。",
+  "tags": "群,数据统计",
+  "keywords": "数据统计",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "stats",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "export_dir",
+      "label": "导出目录",
+      "type": "str",
+      "default": "data/exports"
+    }
+  ],
+  "icon": "icons/WPRoomStatistic.png",
+  "icon_light": "icons_light/WPRoomStatistic.png",
+  "source": "WePlugins/WPRoomStatistic",
+  "order": 18
+}

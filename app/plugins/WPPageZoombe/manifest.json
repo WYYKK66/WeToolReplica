@@ -1,0 +1,42 @@
+{
+  "id": "WPPageZoombe",
+  "name": "僵尸粉",
+  "version": "1.2.33",
+  "group": "好友",
+  "description": "零打扰检测僵尸粉，支持全部/指定好友、批量删除与频繁提示。",
+  "tags": "好友,僵尸粉",
+  "keywords": "僵尸粉",
+  "basic": false,
+  "feature_num": null,
+  "ui": "task",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "scan_scope",
+      "label": "检测范围",
+      "type": "choice",
+      "default": "全部好友",
+      "options": [
+        "全部好友",
+        "指定好友"
+      ]
+    },
+    {
+      "key": "auto_delete",
+      "label": "检测后自动删除",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "delete_limit",
+      "label": "每次删除上限",
+      "type": "int",
+      "default": 50
+    }
+  ],
+  "icon": "icons/WPPageZoombe.png",
+  "icon_light": "icons_light/WPPageZoombe.png",
+  "source": "WePlugins/WPPageZoombe",
+  "order": 10
+}

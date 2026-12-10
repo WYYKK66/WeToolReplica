@@ -1,0 +1,43 @@
+{
+  "id": "WPAcceptNewFriend",
+  "name": "接受新好友",
+  "version": "2.0.36",
+  "group": "好友",
+  "description": "按来源、昵称/消息关键词自动通过好友请求，支持导入导出与频率限制。",
+  "tags": "好友,接受新好友",
+  "keywords": "接受新好友",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "friend_request"
+  ],
+  "actions": [
+    "通过好友",
+    "拒绝好友"
+  ],
+  "settings_schema": [
+    {
+      "key": "auto_accept",
+      "label": "自动通过",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "max_per_minute",
+      "label": "每分钟上限",
+      "type": "int",
+      "default": 10
+    },
+    {
+      "key": "sources",
+      "label": "允许来源",
+      "type": "str",
+      "default": "微信号,手机号,QQ号,名片分享,扫一扫,群聊"
+    }
+  ],
+  "icon": "icons/WPAcceptNewFriend.png",
+  "icon_light": "icons_light/WPAcceptNewFriend.png",
+  "source": "WePlugins/WPAcceptNewFriend",
+  "order": 11
+}

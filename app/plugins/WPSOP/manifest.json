@@ -1,0 +1,44 @@
+{
+  "id": "WPSOP",
+  "name": "SOP计划",
+  "version": "1.0.34",
+  "group": "其它",
+  "description": "群发模板、按日任务、发送时间段、退订关键词，支持复制模板。",
+  "tags": "其它,SOP计划",
+  "keywords": "SOP计划",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "task",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "template",
+      "label": "SOP模板",
+      "type": "text",
+      "default": "第1天：欢迎语\n第2天：案例分享\n第3天：活动邀请"
+    },
+    {
+      "key": "days",
+      "label": "执行天数",
+      "type": "int",
+      "default": 3
+    },
+    {
+      "key": "active_hours",
+      "label": "发送时段",
+      "type": "str",
+      "default": "09:00-21:00"
+    },
+    {
+      "key": "unsubscribe_keywords",
+      "label": "退订关键词",
+      "type": "str",
+      "default": "退订,别发了"
+    }
+  ],
+  "icon": "icons/WPSOP.png",
+  "icon_light": "icons_light/WPSOP.png",
+  "source": "WePlugins/WPSOP",
+  "order": 26
+}

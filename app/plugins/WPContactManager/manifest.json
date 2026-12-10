@@ -1,0 +1,35 @@
+{
+  "id": "WPContactManager",
+  "name": "通讯录",
+  "version": "2.0.42",
+  "group": "通用功能",
+  "description": "标签管理、自动打标签、批量备注、从群导入标签、黑白名单同步。",
+  "tags": "通用功能,通讯录",
+  "keywords": "通讯录",
+  "basic": true,
+  "feature_num": null,
+  "ui": "contacts",
+  "automation": [
+    "group_message",
+    "private_message"
+  ],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "auto_tag",
+      "label": "启用自动打标签",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "remark_template",
+      "label": "批量备注模板",
+      "type": "str",
+      "default": "[当前备注]"
+    }
+  ],
+  "icon": "icons/WPContactManager.png",
+  "icon_light": "icons_light/WPContactManager.png",
+  "source": "WePlugins/WPContactManager",
+  "order": 0
+}

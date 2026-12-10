@@ -1,0 +1,30 @@
+{
+  "id": "WPRoomProtectName",
+  "name": "群名守护",
+  "version": "1.0.34",
+  "group": "群",
+  "description": "监控群名变更并自动改回守护名称，适用于 100 人以下群主群。",
+  "tags": "群,群名守护",
+  "keywords": "群名守护",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "rule",
+  "automation": [
+    "room_name_changed"
+  ],
+  "actions": [
+    "修改群名"
+  ],
+  "settings_schema": [
+    {
+      "key": "check_interval",
+      "label": "检查间隔（秒）",
+      "type": "int",
+      "default": 5
+    }
+  ],
+  "icon": "icons/WPRoomProtectName.png",
+  "icon_light": "icons_light/WPRoomProtectName.png",
+  "source": "WePlugins/WPRoomProtectName",
+  "order": 20
+}

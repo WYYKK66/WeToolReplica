@@ -1,0 +1,41 @@
+{
+  "id": "WPRoomPointStatistic",
+  "name": "积分统计",
+  "version": "1.0.29",
+  "group": "群",
+  "description": "签到、发言、邀请、自定义积分，支持积分方案、排行与导出。",
+  "tags": "群,积分统计",
+  "keywords": "积分统计",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "stats",
+  "automation": [
+    "group_message",
+    "member_joined"
+  ],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "sign_points",
+      "label": "签到积分",
+      "type": "int",
+      "default": 1
+    },
+    {
+      "key": "speak_points",
+      "label": "发言积分",
+      "type": "int",
+      "default": 1
+    },
+    {
+      "key": "invite_points",
+      "label": "邀请积分",
+      "type": "int",
+      "default": 5
+    }
+  ],
+  "icon": "icons/WPRoomPointStatistic.png",
+  "icon_light": "icons_light/WPRoomPointStatistic.png",
+  "source": "WePlugins/WPRoomPointStatistic",
+  "order": 19
+}

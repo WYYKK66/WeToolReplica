@@ -1,0 +1,35 @@
+{
+  "id": "WPPageChatMsg",
+  "name": "客服",
+  "version": "2.0.52",
+  "group": "消息",
+  "description": "客服工作台：会话爬楼、快捷回复、关键词提醒、重要客户提醒、群发与踢人。",
+  "tags": "消息,客服",
+  "keywords": "客服",
+  "basic": false,
+  "feature_num": null,
+  "ui": "chat",
+  "automation": [
+    "group_message",
+    "private_message"
+  ],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "alert_keywords",
+      "label": "提醒关键词",
+      "type": "str",
+      "default": "投诉,退款,差评"
+    },
+    {
+      "key": "important_customers",
+      "label": "重要客户",
+      "type": "str",
+      "default": ""
+    }
+  ],
+  "icon": "icons/WPPageChatMsg.png",
+  "icon_light": "icons_light/WPPageChatMsg.png",
+  "source": "WePlugins/WPPageChatMsg",
+  "order": 4
+}

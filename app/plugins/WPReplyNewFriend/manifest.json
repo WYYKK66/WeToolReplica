@@ -1,0 +1,36 @@
+{
+  "id": "WPReplyNewFriend",
+  "name": "新好友应答",
+  "version": "3.0.34",
+  "group": "好友",
+  "description": "通过好友后自动发送欢迎消息，最多 10 个关键词，支持重复设置。",
+  "tags": "好友,新好友应答",
+  "keywords": "新好友应答",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "friend_added"
+  ],
+  "actions": [
+    "发送欢迎语"
+  ],
+  "settings_schema": [
+    {
+      "key": "max_keywords",
+      "label": "关键词上限",
+      "type": "int",
+      "default": 10
+    },
+    {
+      "key": "delay_seconds",
+      "label": "延迟（秒）",
+      "type": "int",
+      "default": 3
+    }
+  ],
+  "icon": "icons/WPReplyNewFriend.png",
+  "icon_light": "icons_light/WPReplyNewFriend.png",
+  "source": "WePlugins/WPReplyNewFriend",
+  "order": 12
+}

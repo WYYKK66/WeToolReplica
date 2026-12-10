@@ -1,0 +1,40 @@
+{
+  "id": "WPPromotionTool",
+  "name": "社群裂变",
+  "version": "1.0.31",
+  "group": "其它",
+  "description": "邀请海报、任务积分、阶梯奖励与社群裂变活动配置。",
+  "tags": "其它,社群裂变",
+  "keywords": "社群裂变",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "task",
+  "automation": [
+    "member_joined"
+  ],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "poster",
+      "label": "邀请海报",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "invite_reward",
+      "label": "邀请奖励积分",
+      "type": "int",
+      "default": 10
+    },
+    {
+      "key": "tiers",
+      "label": "阶梯奖励",
+      "type": "str",
+      "default": "5人:资料包,10人:优惠券,20人:免费量房"
+    }
+  ],
+  "icon": "icons/WPPromotionTool.png",
+  "icon_light": "icons_light/WPPromotionTool.png",
+  "source": "WePlugins/WPPromotionTool",
+  "order": 25
+}

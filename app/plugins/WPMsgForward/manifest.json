@@ -1,0 +1,46 @@
+{
+  "id": "WPMsgForward",
+  "name": "多群转发",
+  "version": "1.0.48",
+  "group": "消息",
+  "description": "主讲群/主讲人消息自动转发到最多 9 个群，支持链接、视频、图片、文件。",
+  "tags": "消息,多群转发",
+  "keywords": "多群转发",
+  "basic": false,
+  "feature_num": 1,
+  "ui": "task",
+  "automation": [
+    "group_message"
+  ],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "source_groups",
+      "label": "主讲群（名称或ID，逗号分隔）",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "speakers",
+      "label": "主讲人（昵称，逗号分隔）",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "target_groups",
+      "label": "转发群（名称或ID，逗号分隔，最多9个）",
+      "type": "str",
+      "default": ""
+    },
+    {
+      "key": "msg_types",
+      "label": "消息类型",
+      "type": "str",
+      "default": "text,link,video,image,file"
+    }
+  ],
+  "icon": "icons/WPMsgForward.png",
+  "icon_light": "icons_light/WPMsgForward.png",
+  "source": "WePlugins/WPMsgForward",
+  "order": 7
+}

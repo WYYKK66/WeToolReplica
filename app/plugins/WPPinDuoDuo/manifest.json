@@ -1,0 +1,38 @@
+{
+  "id": "WPPinDuoDuo",
+  "name": "拼多多发单",
+  "version": "1.2.33",
+  "group": "其它",
+  "description": "选择发送对象与发单队列，循环发送拼多多推广链接。",
+  "tags": "其它,拼多多发单",
+  "keywords": "拼多多发单",
+  "basic": false,
+  "feature_num": null,
+  "ui": "task",
+  "automation": [],
+  "actions": [],
+  "settings_schema": [
+    {
+      "key": "link",
+      "label": "默认推广链接",
+      "type": "str",
+      "default": "https://mobile.yangkeduo.com/"
+    },
+    {
+      "key": "loop_interval",
+      "label": "循环间隔（分钟）",
+      "type": "int",
+      "default": 60
+    },
+    {
+      "key": "max_rounds",
+      "label": "最大轮数",
+      "type": "int",
+      "default": 10
+    }
+  ],
+  "icon": "icons/WPPinDuoDuo.png",
+  "icon_light": "icons_light/WPPinDuoDuo.png",
+  "source": "WePlugins/WPPinDuoDuo",
+  "order": 24
+}

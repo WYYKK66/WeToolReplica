@@ -1,0 +1,36 @@
+{
+  "id": "WPRoomWelcomeNewMember",
+  "name": "欢迎新人",
+  "version": "1.2.32",
+  "group": "群",
+  "description": "新人入群自动发送欢迎语，支持图片、链接、名片。",
+  "tags": "群,欢迎新人",
+  "keywords": "欢迎新人",
+  "basic": false,
+  "feature_num": null,
+  "ui": "rule",
+  "automation": [
+    "member_joined"
+  ],
+  "actions": [
+    "发送欢迎语"
+  ],
+  "settings_schema": [
+    {
+      "key": "send_delay",
+      "label": "延迟（秒）",
+      "type": "int",
+      "default": 2
+    },
+    {
+      "key": "welcome_image",
+      "label": "欢迎图片",
+      "type": "str",
+      "default": ""
+    }
+  ],
+  "icon": "icons/WPRoomWelcomeNewMember.png",
+  "icon_light": "icons_light/WPRoomWelcomeNewMember.png",
+  "source": "WePlugins/WPRoomWelcomeNewMember",
+  "order": 16
+}
